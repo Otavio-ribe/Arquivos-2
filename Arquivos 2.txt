@@ -1,0 +1,36 @@
+def ler_nota(mensagem):
+    while True:
+        try:
+            nota = float(input(mensagem))
+            if 0 <= nota <= 10:
+                return nota
+            else:
+                print("Nota inválida! Digite um valor entre 0 e 10.")
+        except ValueError:
+            print("Valor inválido! Digite um número.")
+
+
+try:
+   
+    with open("filmes.txt", "r") as arquivo:
+        filmes = arquivo.readlines()
+
+    with open("filmes_avaliacao.txt", "w") as arquivo:
+        arquivo.write("Filme,Nota\n")
+
+    for filme in filmes:
+        filme = filme.strip()  
+
+      
+        nota = ler_nota(f"Digite a nota de 0 a 10 para o filme '{filme}': ")
+
+       
+        with open("filmes_avaliacao.txt", "a") as arquivo:
+            arquivo.write(f"{filme},{nota}\n")
+
+            break
+
+    print("Avaliações salvas em 'filmes_avaliacao.txt' com sucesso!")
+
+except FileNotFoundError:
+    print("Erro: o arquivo 'filmes.txt' não foi encontrado.")
